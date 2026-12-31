@@ -31,7 +31,7 @@
 2. URL欄に次を入力して「Go」を選ぶ
 
    ```
-   github.com/myumik0927/tv-dashboard/releases/latest/download/tv.apk
+   github.com/myumik0927/tv-dashboard/raw/main/tv.apk
    ```
 
 3. ダウンロードが終わったら「インストール」を選ぶ
@@ -63,7 +63,7 @@
 1. Fire TVの「設定 → My Fire TV → 開発者オプション」で「ADBデバッグ」をオンにする
 2. Fire TVと同じWi-Fiにつないだスマホで、次を押してアプリを入れる
 
-   ### 📱 [スマホ用アプリをダウンロード](https://github.com/myumik0927/tv-dashboard/releases/latest/download/phone.apk)
+   ### 📱 [スマホ用アプリをダウンロード](https://github.com/myumik0927/tv-dashboard/raw/main/phone.apk)
 
    ストア以外のアプリなので、確認や許可を求める画面が出ます。許可した場合は、終わったらオフに戻してください。
 3. 「Fire TV かんたん登録」を開き、「スクリーンセーバーに登録する」を押す
@@ -147,7 +147,7 @@
 場所の設定とスクリーンセーバーの登録は残ります。
 「アップデート」がない1.3以前の版は、「2. アプリを入れる」をもう一度行ってください（アンインストールは不要）。
 
-変更の履歴は[リリース一覧](https://github.com/myumik0927/tv-dashboard/releases)にあります。
+変更の履歴は[こちら](https://github.com/myumik0927/tv-dashboard/commits/main)にあります。
 
 **削除**：スクリーンセーバー登録やスリープの設定をした場合は、**先に元へ戻してください**。
 
