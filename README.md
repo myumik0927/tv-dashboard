@@ -58,12 +58,47 @@
 | 8以上で始まる | ×（システムの制限） | ○ |
 
 
-1. 「設定 → My Fire TV → 開発者オプション」で「ADBデバッグ」をオンにする
-2. 「ニュースと天気」を開き、リモコンのメニューボタン（≡）を押す
-3. 「スクリーンセーバーに登録」を選ぶ
-4. 許可を求める画面が出たら「OK」を選ぶ
-5. 「今すぐ試す」で確認する
-6. 「ADBデバッグ」をオフに戻す（登録は残ります）
+登録は**同じWi-FiにつないだPC**から1回だけ行います。Fire TVの更新で、アプリの中の「スクリーンセーバーに登録」ボタンは使えないことが多くなりました（「ADB接続が切断されました」と出ます）。
+
+**準備**
+
+1. Fire TVの「設定 → My Fire TV → 開発者オプション」で「ADBデバッグ」をオンにする
+2. 「設定 → My Fire TV → バージョン情報 → ネットワーク」でIPアドレスを確認する（例：192.168.1.23）
+3. PCにadbを入れる。Windowsは次を実行し、終わったら画面を開き直す
+
+   ```
+   winget install Google.PlatformTools
+   ```
+
+   Macは `brew install --cask android-platform-tools`、またはどちらも[公式サイト](https://developer.android.com/tools/releases/platform-tools)から入手できます。
+
+**登録**（PCで1つずつ実行。IPアドレスは自分のものに変える）
+
+1. つなぐ。テレビに許可画面が出たら「OK」を選ぶ
+
+   ```
+   adb connect 192.168.1.23:5555
+   ```
+
+2. 今の設定を表示し、**出た文字をメモする**（元に戻すときに使う）
+
+   ```
+   adb shell settings get secure screensaver_components
+   ```
+
+3. 登録する
+
+   ```
+   adb shell settings put secure screensaver_components local.tvdashboard/local.tvdashboard.DashboardDream
+   ```
+
+4. 有効にする
+
+   ```
+   adb shell settings put secure screensaver_enabled 1
+   ```
+
+5. アプリのメニューボタン（≡）→「今すぐ試す」で確認し、「ADBデバッグ」をオフに戻す（登録は残ります）
 
 始まるまでの時間は、Fire TVの設定にあるスクリーンセーバーの開始時間で変えます。「なし」だと始まりません。
 設定画面にはAmazonのスクリーンセーバーが表示されたままですが、正常です。
@@ -76,9 +111,9 @@
 | インストールできない | 「不明なアプリのインストール」でDownloaderがオンか確認する |
 | 郵便番号が見つからない | 近くの郵便番号を入れる |
 | 天気の場所を変えたい | メニューボタン（≡）→「天気の場所を変える」 |
-| 「ADBに接続できません」と出る | 「ADBデバッグ」がオンか確認する。オンなら、Fire TVを再起動してもう一度試す |
+| 「ADB接続が切断されました」「ADBに接続できません」と出る | Fire TV側の制限です。「4. スクリーンセーバーにする」のPCでの手順を使う |
 | 「今すぐ試す」で始まらない | リモコンに触らず、設定した開始時間まで待つ |
-| しばらくすると画面が消える | 「ADBデバッグ」をオンにして、メニューボタン（≡）→「本体をスリープさせない」。テレビ側の無操作オフ機能も確認する |
+| しばらくすると本体がスリープして画面が消える | PCから `adb shell settings get secure sleep_timeout` の結果をメモし、`adb shell settings put secure sleep_timeout -1` を実行する。テレビ側の無操作オフ機能も確認する |
 | Amazonのスクリーンセーバーに戻った | 「4. スクリーンセーバーにする」をもう一度行う |
 
 ## 更新・削除
@@ -87,10 +122,15 @@
 
 **削除**：スクリーンセーバー登録やスリープの設定をした場合は、**先に元へ戻してください**。
 
-1. 「ADBデバッグ」をオンにする
-2. 「ニュースと天気」でメニューボタン（≡）→「すべて元に戻す」を選ぶ
-3. 「ADBデバッグ」をオフにする
-4. Fire TVの設定のアプリ一覧からアンインストールする
+1. 「ADBデバッグ」をオンにし、PCから `adb connect` でつなぐ
+2. メモした文字を入れて戻す（メモが `null` なら `adb shell settings delete secure screensaver_components`）
+
+   ```
+   adb shell settings put secure screensaver_components メモした文字
+   ```
+
+3. `sleep_timeout` を変えた場合は、同じようにメモした値へ戻す
+4. 「ADBデバッグ」をオフにし、Fire TVの設定のアプリ一覧からアンインストールする
 
 ## データ
 
